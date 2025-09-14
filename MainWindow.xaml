@@ -1,0 +1,43 @@
+﻿<Window x:Class="WpfAlarmClock.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Будильник" Height="300" Width="360">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Выбор даты -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0 0 0 10">
+            <TextBlock Text="Дата:" VerticalAlignment="Center" Margin="0 0 5 0"/>
+            <DatePicker x:Name="DatePicker" Width="150"/>
+        </StackPanel>
+
+        <!-- Ввод времени -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0 0 0 10">
+            <TextBlock Text="Время (чч:мм):" VerticalAlignment="Center" Margin="0 0 5 0"/>
+            <TextBox x:Name="TimeBox" Width="60" Text="08:00"/>
+        </StackPanel>
+
+        <!-- Установить будильник -->
+        <Button x:Name="SetAlarmButton" Grid.Row="2" Content="Установить будильник"
+                Height="30" Click="SetAlarmButton_Click" Margin="0 0 0 10"/>
+
+        <!-- Выбор мелодии -->
+        <Button x:Name="ChooseSoundButton" Grid.Row="3" Content="Выбрать мелодию"
+                Height="30" Click="ChooseSoundButton_Click" Margin="0 0 0 10"/>
+
+        <!-- Остановить мелодию -->
+        <Button x:Name="StopSoundButton" Grid.Row="4" Content="Остановить мелодию"
+                Height="30" Click="StopSoundButton_Click" Margin="0 0 0 10"/>
+
+        <!-- Статус -->
+        <TextBlock x:Name="StatusText" Grid.Row="5" FontSize="14"
+                   VerticalAlignment="Center" HorizontalAlignment="Center"/>
+    </Grid>
+</Window>
